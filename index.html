@@ -1,294 +1,743 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DIGISHIKSHA & Vyapam Hub | Raigarh</title>
-  <meta name="description" content="Hands-on computer training in Tally Prime, DCA, PGDCA, Hindi & English Typing & Office Automation alongside targeted CGSSB coaching for CG Vyapam, CGPSC, SSC & Railways in Raigarh." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-hover: #192233;
+      --border: #243044;
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #090d16;
-      color: #f1f5f9;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 23, 0.92);
       backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    .accent-gradient {
-      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f17;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #062117;
+    }
+    .btn-green:hover { opacity: 0.92; }
+
+    /* Hero */
+    .container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    .hero {
+      padding: 60px 0 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+    }
+    .hero-card img {
+      width: 110px;
+      height: 110px;
+      border-radius: 18px;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 2px solid var(--accent);
+    }
+    .hero-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+    .hero-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .phone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .phone-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-head {
+      margin-bottom: 28px;
+    }
+    .sec-head h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Course Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: #354764;
+      transform: translateY(-2px);
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .fee-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .fee-amount span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .fee-amount strong {
+      font-size: 1.25rem;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    /* Timing & Location */
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .info-box h3 {
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .info-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .info-box li strong { color: var(--text); }
+    iframe {
+      width: 100%;
+      height: 290px;
+      border: 0;
+      border-radius: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Payment & Enroll Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      animation: pop 0.2s ease;
+    }
+    @keyframes pop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .modal h3 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+    .modal-course-banner {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-course-banner strong { color: var(--accent); font-size: 0.95rem; }
+    .modal-course-banner span { color: var(--green); font-weight: 800; font-size: 1.15rem; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .modal-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .grid-2, .stats { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.9rem; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-orange-500 selection:text-white">
+<body>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#090d16]/95 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3">
-        <img src="photo_2026-11-24_17-52-07-300x300.jpg" alt="DIGISHIKSHA & Vyapam Hub Logo" class="h-12 w-12 rounded-xl object-contain bg-white p-1 shadow-md" />
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img src="logo.png" alt="DIGISHIKSHA Logo">
         <div>
-          <span class="block text-lg font-extrabold tracking-wide text-white leading-tight">
-            DIGI<span class="text-teal-400">S</span><span class="text-orange-500">HIKSHA</span>
-          </span>
-          <span class="block text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
-            & Vyapam Hub • Raigarh
-          </span>
+          <div class="brand-title">DIGISHIKSHA</div>
+          <div class="brand-sub">& VYAPAM HUB • RAIGARH</div>
         </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#cgssb" class="hover:text-orange-400 transition">CGSSB Batch</a>
-        <a href="#computer" class="hover:text-orange-400 transition">Computer Courses</a>
-        <a href="#degrees" class="hover:text-orange-400 transition">Degree Admissions</a>
-        <a href="#verify" class="hover:text-orange-400 transition">Verify</a>
-        <a href="#location" class="hover:text-orange-400 transition">Find Us</a>
+      </div>
+      <nav class="nav-links">
+        <a href="#computer">Computer Courses</a>
+        <a href="#cgssb">CGSSB / Exam Batches</a>
+        <a href="#degree">Degree Admissions</a>
+        <a href="#contact">Find Us</a>
       </nav>
-
-      <a href="https://wa.me/919244098214?text=Hello%20Digishiksha%20Raigarh,%20I%20want%20details%20about%20courses%20and%20batches." target="_blank"
-         class="accent-gradient text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow hover:opacity-95 transition">
-        WhatsApp Enquiry
-      </a>
+      <a class="btn btn-primary" href="https://wa.me/919244098214?text=Hello%20DIGISHIKSHA%20Raigarh,%20I%20want%20admission%20details." target="_blank">WhatsApp Enquiry</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden border-b border-slate-800/60">
-    <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7 space-y-6">
-        <p class="text-xs font-bold tracking-[0.2em] text-amber-400 uppercase">
-          — Raigarh's Practical Learning Hub
-        </p>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
-          Skill-focused Computer Training &amp; <span class="text-amber-400">CGSSB</span> Exam Preparation
-        </h1>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Hands-on computer training in Tally Prime, DCA, PGDCA, Hindi &amp; English Typing &amp; Office Automation alongside targeted CGSSB coaching for CG Vyapam, CGPSC, SSC &amp; Railways in Raigarh.
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="https://wa.me/919244098214?text=Hello%20Digishiksha,%20I%20want%20to%20enquire%20about%20admission." target="_blank"
-             class="accent-gradient text-slate-950 font-bold px-6 py-3 rounded-xl shadow-lg hover:opacity-95 transition">
-            Enquire on WhatsApp
-          </a>
-          <a href="#verify"
-             class="px-6 py-3 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-200 font-semibold hover:border-amber-400 transition">
-            Verify Certificate
-          </a>
-        </div>
-
-        <!-- Highlights Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-800/80 text-sm">
-          <div>
-            <div class="font-bold text-white">8 Batches</div>
-            <div class="text-xs text-slate-400 mt-0.5">Morning 8:30–1:30 &amp; Evening 4:30–8:30</div>
-          </div>
-          <div>
-            <div class="font-bold text-white">100% Practical</div>
-            <div class="text-xs text-slate-400 mt-0.5">Live Tally Prime, Typing Lab &amp; Test Series</div>
-          </div>
-          <div>
-            <div class="font-bold text-white">CGSSB Focus</div>
-            <div class="text-xs text-slate-400 mt-0.5">CG Vyapam, CGPSC, SSC &amp; Railways</div>
-          </div>
-          <div>
-            <div class="font-bold text-white">Admission Desk</div>
-            <div class="text-xs text-slate-400 mt-0.5">Direct Offline &amp; Online Guidance</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Brand Card -->
-      <div class="md:col-span-5">
-        <div class="glass-card rounded-2xl p-6 text-center shadow-2xl">
-          <div class="bg-white rounded-2xl p-4 inline-block shadow-inner mb-4">
-            <img src="photo_2026-11-24_17-52-07-300x300.jpg" alt="DIGISHIKSHA & Vyapam Hub" class="w-64 sm:w-72 mx-auto object-contain" />
-          </div>
-          <div class="space-y-2 text-sm">
-            <div class="font-bold text-white text-base">Direct Admission &amp; Enquiry</div>
-            <div class="flex flex-wrap justify-center gap-3 pt-1">
-              <a href="tel:+919244098214" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold">
-                📞 9244098214
-              </a>
-              <a href="tel:+918236072038" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-400 font-bold">
-                📞 8236072038
-              </a>
-            </div>
-            <p class="text-xs text-slate-400 pt-2">
-              Kotra Road, Vikas Nagar, Street No. 3, First Floor, Raigarh (C.G.)
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CGSSB Competitive Wing -->
-  <section id="cgssb" class="max-w-6xl mx-auto px-4 py-14 border-b border-slate-800/60">
-    <div class="mb-8">
-      <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">CGSSB • Competitive Wing</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">CGSSB Exam Preparation (CG Vyapam, CGPSC, SSC &amp; Railways)</h2>
-      <p class="text-slate-400 text-sm mt-1">Structured syllabus coverage, Chhattisgarh GK, Maths, Reasoning, Hindi, English &amp; weekly OMR test practice.</p>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="glass-card p-6 rounded-2xl">
-        <span class="text-xs font-bold text-amber-400">CGSSB</span>
-        <h3 class="text-lg font-bold text-white mt-1">CG Vyapam</h3>
-        <p class="text-slate-400 text-sm mt-2">Hostel Warden (छात्रावास अधीक्षक), Patwari, Revenue Inspector (RI), ADEO &amp; Data Entry Operator.</p>
-      </div>
-      <div class="glass-card p-6 rounded-2xl">
-        <span class="text-xs font-bold text-teal-400">CGSSB</span>
-        <h3 class="text-lg font-bold text-white mt-1">CGPSC</h3>
-        <p class="text-slate-400 text-sm mt-2">Chhattisgarh History, Geography, Tribes, Art &amp; Culture, Current Affairs &amp; CSAT foundation.</p>
-      </div>
-      <div class="glass-card p-6 rounded-2xl">
-        <span class="text-xs font-bold text-amber-400">CGSSB</span>
-        <h3 class="text-lg font-bold text-white mt-1">SSC</h3>
-        <p class="text-slate-400 text-sm mt-2">SSC GD, CHSL, MTS &amp; CGL targeted quantitative aptitude, reasoning, English &amp; GS batches.</p>
-      </div>
-      <div class="glass-card p-6 rounded-2xl">
-        <span class="text-xs font-bold text-teal-400">CGSSB</span>
-        <h3 class="text-lg font-bold text-white mt-1">Railways</h3>
-        <p class="text-slate-400 text-sm mt-2">RRB NTPC, Group-D, ALP &amp; Technician complete exam-oriented practice &amp; mock tests.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Computer Courses -->
-  <section id="computer" class="max-w-6xl mx-auto px-4 py-14 border-b border-slate-800/60">
-    <div class="mb-8">
-      <span class="text-xs font-bold tracking-widest text-teal-400 uppercase">Skill &amp; IT Training</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Practical Computer Courses</h2>
-      <p class="text-slate-400 text-sm mt-1">Job-oriented practical lab training with real accounting vouchers, typing practice &amp; assignments.</p>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
-      <div class="glass-card p-5 rounded-2xl">
-        <span class="text-xs font-bold text-amber-400">ACCOUNTING</span>
-        <h3 class="text-lg font-bold text-white mt-1">Tally Prime</h3>
-        <p class="text-slate-400 text-sm mt-2">Complete practical accounting, GST billing, TDS, Payroll, Banking &amp; BRS in Tally Prime.</p>
-      </div>
-      <div class="glass-card p-5 rounded-2xl">
-        <span class="text-xs font-bold text-teal-400">TYPING</span>
-        <h3 class="text-lg font-bold text-white mt-1">Hindi &amp; English Typing</h3>
-        <p class="text-slate-400 text-sm mt-2">Speed &amp; accuracy training in Kruti Dev 010, Mangal (Remington Gail) &amp; English keyboard.</p>
-      </div>
-      <div class="glass-card p-5 rounded-2xl">
-        <span class="text-xs font-bold text-amber-400">DIPLOMA</span>
-        <h3 class="text-lg font-bold text-white mt-1">DCA &amp; PGDCA</h3>
-        <p class="text-slate-400 text-sm mt-2">1-Year Diploma &amp; Post Graduate Diploma in Computer Applications with exam guidance.</p>
-      </div>
-      <div class="glass-card p-5 rounded-2xl">
-        <span class="text-xs font-bold text-teal-400">OFFICE &amp; DATA</span>
-        <h3 class="text-lg font-bold text-white mt-1">Advance Excel &amp; Basic</h3>
-        <p class="text-slate-400 text-sm mt-2">MS Word, PowerPoint, Advance Excel formulas, Pivot Tables, MIS reports &amp; Basic Computer.</p>
-      </div>
-      <div class="glass-card p-5 rounded-2xl">
-        <span class="text-xs font-bold text-amber-400">PROGRAMMING</span>
-        <h3 class="text-lg font-bold text-white mt-1">C &amp; C++ Programming</h3>
-        <p class="text-slate-400 text-sm mt-2">Logic building, loops, arrays, pointers &amp; practical coding fundamentals for BCA/BSc students.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- University & Degree Admissions -->
-  <section id="degrees" class="max-w-6xl mx-auto px-4 py-14 border-b border-slate-800/60">
-    <div class="glass-card p-6 sm:p-8 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
       <div>
-        <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">Higher Education Guidance</span>
-        <h2 class="text-2xl font-bold text-white mt-1">University Degree &amp; ITI Admission Assistance</h2>
-        <p class="text-slate-300 text-sm mt-2 max-w-2xl">
-          Admission guidance &amp; form facilitation for <strong>BA, BSc, BCA, MSc, MSW, BLib, MLib</strong> and <strong>ITI</strong> programs.
-        </p>
-      </div>
-      <a href="https://wa.me/918236072038?text=Hello%20Digishiksha,%20I%20want%20information%20about%20Degree%20/%20ITI%20admissions." target="_blank"
-         class="accent-gradient text-slate-950 font-bold px-5 py-3 rounded-xl whitespace-nowrap">
-        Ask Admission Desk
-      </a>
-    </div>
-  </section>
-
-  <!-- Certificate Verification -->
-  <section id="verify" class="max-w-6xl mx-auto px-4 py-14 border-b border-slate-800/60">
-    <div class="glass-card p-6 sm:p-8 rounded-2xl max-w-2xl mx-auto text-center space-y-4">
-      <span class="text-xs font-bold tracking-widest text-teal-400 uppercase">Student Portal</span>
-      <h2 class="text-2xl font-bold text-white">Verify Student Certificate</h2>
-      <p class="text-slate-400 text-sm">Enter your Registration / Certificate ID or verify directly with our Raigarh office desk.</p>
-      <div class="flex flex-col sm:flex-row gap-3 pt-2">
-        <input id="certId" type="text" placeholder="Enter Certificate No. (e.g. DS-2026-101)"
-               class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400" />
-        <button onclick="verifyCert()"
-                class="accent-gradient text-slate-950 font-bold px-6 py-3 rounded-xl text-sm">
-          Verify Now
-        </button>
-      </div>
-      <p id="verifyMsg" class="text-xs text-amber-400 hidden pt-1"></p>
-    </div>
-  </section>
-
-  <!-- Google Maps & Contact Location -->
-  <section id="location" class="max-w-6xl mx-auto px-4 py-14">
-    <div class="grid md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-5 space-y-4">
-        <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">Visit Our Center</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Find Us in Raigarh</h2>
-        <p class="text-slate-300 text-sm leading-relaxed">
-          <strong>DIGISHIKSHA &amp; Vyapam Hub</strong><br />
-          Kotra Road, Vikas Nagar, Street No. 3,<br />
-          First Floor, Raigarh, Chhattisgarh
-        </p>
-        <div class="space-y-1 text-sm text-slate-300">
-          <div>📞 <strong>Primary:</strong> <a href="tel:+919244098214" class="text-amber-400 hover:underline">9244098214</a></div>
-          <div>📞 <strong>Alternate:</strong> <a href="tel:+918236072038" class="text-teal-400 hover:underline">8236072038</a></div>
-          <div>🕒 <strong>Timings:</strong> 8:30 AM – 1:30 PM | 4:30 PM – 8:30 PM</div>
+        <div class="tag">— RAIGARH'S PRACTICAL LEARNING HUB</div>
+        <h1>Skill-Focused Computer Training & CGSSB Exam Preparation</h1>
+        <p>Hands-on computer training in Tally Prime, DCA, PGDCA, Hindi & English Typing & Advance Excel alongside targeted coaching for CG Vyapam, CGPSC, SSC & Railways in Raigarh.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#computer">Explore Computer Courses</a>
+          <a class="btn btn-outline" href="#cgssb">View Exam Batches</a>
         </div>
-        <div class="pt-2">
-          <a href="https://maps.app.goo.gl/hdWn57hZUggkJrG48" target="_blank" rel="noopener noreferrer"
-             class="inline-block px-5 py-2.5 rounded-xl border border-amber-400/60 text-amber-400 font-semibold text-sm hover:bg-amber-400 hover:text-slate-950 transition">
-            Open Exact Pin in Google Maps ↗
-          </a>
+        <div class="stats">
+          <div class="stat-box"><strong>8 Batches</strong><span>Morning & Evening</span></div>
+          <div class="stat-box"><strong>100% Practical</strong><span>Lab-First Training</span></div>
+          <div class="stat-box"><strong>CGSSB Focus</strong><span>Vyapam & PSC</span></div>
+          <div class="stat-box"><strong>Direct Desk</strong><span>Admission & Support</span></div>
         </div>
       </div>
 
-      <div class="md:col-span-7">
-        <div class="rounded-2xl overflow-hidden border border-slate-700/80 shadow-xl h-72 sm:h-80 bg-slate-900">
-          <iframe
-            title="Digishiksha & Vyapam Hub Raigarh Location"
-            src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d169.91493032571492!2d83.3816357!3d21.8969863!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sin!4v1796306021282!5m2!1sen!2sin"
-            width="100%"
-            height="100%"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin">
-          </iframe>
+      <div class="hero-card">
+        <img src="logo.png" alt="DIGISHIKSHA & Vyapam Hub">
+        <h3>Direct Admission & Enquiry</h3>
+        <p>Kotra Road, Vikas Nagar, Street No. 3, First Floor, Raigarh (C.G.)</p>
+        <div class="phone-list">
+          <a class="phone-pill" href="tel:+919244098214">📞 9244098214</a>
+          <a class="phone-pill" href="tel:+918236072038">📞 8236072038</a>
         </div>
+        <button class="btn btn-green" style="width:100%;" onclick="openEnrollModal('General Admission / Seat Booking', '500')">Book Seat / Pay Registration →</button>
       </div>
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800 bg-[#060910] py-8 px-4 text-center text-xs text-slate-400 space-y-2">
-    <p class="text-slate-300 font-semibold">
-      All courses are for educational and skill development purposes only and follow all government rules and guidelines.
-    </p>
-    <p>© 2026 DIGISHIKSHA &amp; Vyapam Hub, Raigarh (C.G.) • Contact: 9244098214 | 8236072038</p>
+    <!-- Computer Courses Section -->
+    <section id="computer">
+      <div class="sec-head">
+        <h2>Practical Computer Courses & Fees</h2>
+        <p>Select any course below to view complete fee and proceed for online admission or UPI payment.</p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Tally Prime -->
+        <div class="card">
+          <div>
+            <span class="badge">ACCOUNTING & GST</span>
+            <h3>Tally Prime (with GST, TDS & BRS)</h3>
+            <p>Complete practical accounting, voucher entries, GST return preparation, TDS, payroll and bank reconciliation.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Course Fee</span>
+              <strong>₹5,000</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('Tally Prime (with GST, TDS & BRS)', '5,000')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+
+        <!-- Hindi & English Typing -->
+        <div class="card">
+          <div>
+            <span class="badge">GOVT. EXAM SKILL</span>
+            <h3>Hindi & English Typing</h3>
+            <p>Speed and accuracy training in Kruti Dev 010, Mangal Inscript, and English typing for Vyapam & Data Entry exams.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Course Fee</span>
+              <strong>₹5,000</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('Hindi & English Typing', '5,000')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+
+        <!-- Advance Excel -->
+        <div class="card">
+          <div>
+            <span class="badge">OFFICE AUTOMATION</span>
+            <h3>Advance Excel & MS Office</h3>
+            <p>Formulas, VLOOKUP, XLOOKUP, Pivot Tables, MIS dashboards, MS Word, and PowerPoint for corporate & office jobs.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Course Fee</span>
+              <strong>₹5,000</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('Advance Excel & MS Office', '5,000')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+
+        <!-- C & C++ -->
+        <div class="card">
+          <div>
+            <span class="badge">PROGRAMMING</span>
+            <h3>C & C++ Programming</h3>
+            <p>Strong programming foundation covering logic building, loops, arrays, pointers, functions, and OOP concepts.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Course Fee</span>
+              <strong>₹7,499</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('C & C++ Programming', '7,499')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+
+        <!-- DCA -->
+        <div class="card">
+          <div>
+            <span class="badge">1 YEAR DIPLOMA</span>
+            <h3>DCA (Diploma in Computer Applications)</h3>
+            <p>University-recognized 1-year diploma essential for Chhattisgarh government jobs, Patwari, and clerical posts.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Course Fee</span>
+              <strong>₹14,500</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('DCA (Diploma in Computer Applications)', '14,500')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+
+        <!-- PGDCA -->
+        <div class="card">
+          <div>
+            <span class="badge">PG DIPLOMA</span>
+            <h3>PGDCA (Post Graduate Diploma)</h3>
+            <p>1-year postgraduate computer diploma for graduates aiming for higher-grade IT, banking, and state government roles.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Course Fee</span>
+              <strong>₹17,000</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('PGDCA (Post Graduate Diploma)', '17,000')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CGSSB / Competitive Batches -->
+    <section id="cgssb">
+      <div class="sec-head">
+        <h2>CGSSB & Competitive Exam Batches</h2>
+        <p>Focused offline classroom preparation with test series, CG GK, Maths, Reasoning, Hindi & English.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Railway -->
+        <div class="card">
+          <div>
+            <span class="badge">CENTRAL GOVT.</span>
+            <h3>Railway Exam Batch (NTPC / Group D / ALP)</h3>
+            <p>Complete syllabus coverage for RRB NTPC, Technician, and Group D with regular mock practice.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Batch Fee</span>
+              <strong>₹12,450</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('Railway Exam Batch', '12,450')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+
+        <!-- CG Vyapam CGSSB -->
+        <div class="card">
+          <div>
+            <span class="badge">CHHATTISGARH STATE</span>
+            <h3>CG Vyapam (CGSSB) Target Batch</h3>
+            <p>Dedicated preparation for Hostel Warden, Patwari, RI, Amin, ADEO, and state board recruitments.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Batch Fee</span>
+              <strong>₹12,500</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('CG Vyapam (CGSSB) Batch', '12,500')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+
+        <!-- SSC -->
+        <div class="card">
+          <div>
+            <span class="badge">STAFF SELECTION</span>
+            <h3>SSC Exam Batch (GD / CHSL / MTS / CGL)</h3>
+            <p>Speed-oriented Maths, Reasoning, English, and General Awareness preparation for SSC examinations.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Batch Fee</span>
+              <strong>₹12,600</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('SSC Exam Batch', '12,600')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+
+      <!-- CGPSC -->
+        <div class="card">
+          <div>
+            <span class="badge">STATE SERVICES</span>
+            <h3>CGPSC Exam Foundation Batch</h3>
+            <p>Comprehensive Chhattisgarh General Studies, CSAT, Constitution, Economy, and Prelims test series.</p>
+          </div>
+          <div class="fee-box">
+            <div class="fee-amount">
+              <span>Batch Fee</span>
+              <strong>₹13,500</strong>
+            </div>
+            <button class="btn btn-primary" onclick="openEnrollModal('CGPSC Exam Batch', '13,500')">Pay Fees & Enroll</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Degree & Batch Timings + Map -->
+    <section id="degree">
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Batch Timings & University Admissions</h3>
+          <ul>
+            <li><strong>Morning Batches (4 Slots):</strong> 8:30 AM to 1:30 PM</li>
+            <li><strong>Evening Batches (4 Slots):</strong> 4:30 PM to 8:30 PM</li>
+            <li><strong>University & ITI Guidance:</strong> BA, BSc, BCA, MSc, MSW, BLib, MLib & ITI Admission Support</li>
+            <li><strong>Address:</strong> Kotra Road, Vikas Nagar, Street No. 3, First Floor, Raigarh (C.G.)</li>
+            <li><strong>Direct Helplines:</strong> 9244098214 / 8236072038</li>
+          </ul>
+        </div>
+
+        <div class="info-box" id="contact">
+          <h3>Find Us on Google Maps</h3>
+          <iframe src="https://maps.google.com/maps?q=21.8842453,83.3895066&z=17&output=embed" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 DIGISHIKSHA & Vyapam Hub, Raigarh (C.G.) • All Rights Reserved
   </footer>
 
+  <!-- Fee & Enrollment Modal -->
+  <div class="modal-overlay" id="enrollModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeEnrollModal()">×</button>
+      <h3>Course Enrollment & Fee Desk</h3>
+      <p style="font-size:0.82rem; color:var(--muted);">DIGISHIKSHA & Vyapam Hub, Raigarh</p>
+
+      <div class="modal-course-banner">
+        <strong id="modalCourseName">Tally Prime</strong>
+        <span id="modalCourseFee">₹5,000</span>
+      </div>
+
+      <div class="form-group">
+        <label>Student Full Name *</label>
+        <input type="text" id="studentName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Mobile / WhatsApp Number *</label>
+        <input type="tel" id="studentPhone" placeholder="Enter 10-digit mobile number" required>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred Batch Slot</label>
+        <select id="batchSlot">
+          <option value="Morning (8:30 AM - 1:30 PM)">Morning (8:30 AM - 1:30 PM)</option>
+          <option value="Evening (4:30 PM - 8:30 PM)">Evening (4:30 PM - 8:30 PM)</option>
+        </select>
+      </div>
+
+      <div class="modal-note">
+        <strong>Instant Fee Payment & Seat Confirmation:</strong><br>
+        Submit details below to receive our official PhonePe / UPI QR & Fee Receipt directly on WhatsApp (<strong>9244098214</strong>).
+      </div>
+
+      <button class="btn btn-green" style="width:100%;" onclick="sendWhatsAppEnroll()">Proceed to Pay & Confirm on WhatsApp →</button>
+    </div>
+  </div>
+
   <script>
-    function verifyCert() {
-      const val = document.getElementById('certId').value.trim();
-      const msg = document.getElementById('verifyMsg');
-      msg.classList.remove('hidden');
-      if (!val) {
-        msg.textContent = "Please enter a valid Certificate / Registration number.";
+    let selectedCourse = '';
+    let selectedFee = '';
+
+    function openEnrollModal(course, fee) {
+      selectedCourse = course;
+      selectedFee = fee;
+      document.getElementById('modalCourseName').innerText = course;
+      document.getElementById('modalCourseFee').innerText = '₹' + fee;
+      document.getElementById('enrollModal').classList.add('active');
+    }
+
+    function closeEnrollModal() {
+      document.getElementById('enrollModal').classList.remove('active');
+    }
+
+    function sendWhatsAppEnroll() {
+      const name = document.getElementById('studentName').value.trim();
+      const phone = document.getElementById('studentPhone').value.trim();
+      const slot = document.getElementById('batchSlot').value;
+
+      if (!name || !phone) {
+        alert('Please enter your Name and Mobile Number.');
         return;
       }
-      const waUrl = `https://wa.me/919244098214?text=${encodeURIComponent("Hello Digishiksha, please verify Certificate ID: " + val)}`;
-      msg.innerHTML = `Checking ID <strong>${val}</strong> — <a href="${waUrl}" target="_blank" class="underline font-bold">Click here for instant office verification on WhatsApp</a>.`;
+
+      const msg = `Hello DIGISHIKSHA Raigarh,%0A%0AI want to enroll and pay fees:%0A*Course:* ${encodeURIComponent(selectedCourse)}%0A*Fee:* ₹${encodeURIComponent(selectedFee)}%0A*Student Name:* ${encodeURIComponent(name)}%0A*Mobile:* ${encodeURIComponent(phone)}%0A*Batch:* ${encodeURIComponent(slot)}%0A%0APlease share UPI QR / payment link for confirmation.`;
+
+      window.open(`https://wa.me/919244098214?text=${msg}`, '_blank');
+      closeEnrollModal();
     }
   </script>
 </body>
